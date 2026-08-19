@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Periodix — Explore. Understand. Discover.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="bg-atmosphere" aria-hidden="true">
+        <div class="bg-grid"></div>
+        <div class="bg-glow bg-glow--one"></div>
+        <div class="bg-glow bg-glow--two"></div>
+    </div>
+    <header class="navbar" id="navbar">
+        <div class="navbar__inner">
+            <a href="#" class="navbar__brand" data-nav="home" data-view="home">
+                <span class="navbar__brand-mark" aria-hidden="true">
+                    <span class="brand-orbit"></span>
+                    <span class="brand-core"></span>
+                </span>
+                <span class="navbar__brand-text">Periodix</span>
+            </a>
+
+            <nav class="navbar__links" aria-label="Primary">
+                <a href="#home" class="navbar__link is-active">Home</a>
+                <a href="#explore" class="navbar__link">Explore</a>
+                <a href="#compare" class="navbar__link">Compare</a>
+                <a href="#visualize" class="navbar__link">Visualize</a>
+                <a href="#quiz" class="navbar__link">Quiz</a>
+                <a href="#learn" class="navbar__link">Learn</a>
+                <span class="navbar__indicator" id="navIndicator" aria-hidden="true"></span>
+            </nav>
+
+            <div class="navbar__actions">
+                <button class="navbar__icon-btn" id="searchToggle" aria-label="Search elements" aria-expanded="false">🔍
+                </button>
+                <button class="navbar__icon-btn" id="collectionToggle" aria-label="My collection"
+                    data-view="collection">
+                    💕
+                </button>
+                <button class="btn btn--primary btn--small navbar__cta" data-view="explore">Open Table</button>
+                <button class="navbar__menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search panel -->
+        <div class="search-panel" id="searchPanel" aria-hidden="true">
+            <div class="search-panel__inner">
+                🔍
+                <input type="text" id="globalSearchInput" placeholder="Search by name, symbol or atomic number…"
+                    autocomplete="off">
+                <button class="search-panel__close" id="searchClose" aria-label="Close search">&times;</button>
+            </div>
+            <div class="search-panel__results" id="globalSearchResults"></div>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main id="mainContent">
+        <section class="view view--home is-active" id="view-home" data-view-panel="home">
+            <section class="hero" id="heroSection">
+                <div class="hero__visual" aria-hidden="true">
+                    <div class="hero__visual-atmosphere"></div>
+                    <div class="hero__grid-lines"></div>
+                    <div class="orbital-system" id="orbitalSystem">
+                        <div class="orbital-ring orbital-ring--1">
+                            <div class="orbital-ring__track"><span class="electron electron--1"></span></div>
+                        </div>
+                        <div class="orbital-ring orbital-ring--2">
+                            <div class="orbital-ring__track"><span class="electron electron--2"></span></div>
+                        </div>
+                        <div class="orbital-ring orbital-ring--3">
+                            <div class="orbital-ring__track"><span class="electron electron--3"></span></div>
+                        </div>
+                        <div class="nucleus">
+                            <span class="nucleus__flash"></span>
+                            <span class="nucleus__glow"></span>
+                            <span class="nucleus__symbol"></span>
+                        </div>
+                    </div>
+                    <div class="hero__particles" id="heroParticles"></div>
+                </div>
+
+                <div class="hero__content">
+                    <p class="eyebrow reveal-item" data-delay="1">Front End Engineering — Interactive Chemistry</p>
+                    <h1 class="hero__headline reveal-item" data-delay="2">Explore the building blocks<br>of <span
+                            class="text-accent">our universe.</span></h1>
+                    <p class="hero__subtext reveal-item" data-delay="3">Discover elements, understand their properties,
+                        compare them, and test your chemistry knowledge through an interactive experience.</p>
+                    <div class="hero__actions reveal-item" data-delay="4">
+                        <button class="btn btn--primary" data-view="explore">Explore the Periodic Table</button>
+                        <button class="btn btn--ghost" data-view="quiz">Take a Quiz</button>
+                    </div>
+                </div>
+                <div class="hero__scroll-cue reveal-item" data-delay="5" aria-hidden="true">
+                    <span></span>
+                    <p>Scroll to discover</p>
+                </div>
+            </section>
+        </section>
+    </main>
+</body>
+
+</html>
