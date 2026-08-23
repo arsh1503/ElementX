@@ -9,11 +9,14 @@
 </head>
 
 <body>
+    <!-- background -->
     <div class="bg-atmosphere" aria-hidden="true">
         <div class="bg-grid"></div>
         <div class="bg-glow bg-glow--one"></div>
         <div class="bg-glow bg-glow--two"></div>
     </div>
+
+    <!-- navbar -->
     <header class="navbar" id="navbar">
         <div class="navbar__inner">
             <a href="#" class="navbar__brand" data-nav="home" data-view="home">
@@ -25,33 +28,30 @@
             </a>
 
             <nav class="navbar__links" aria-label="Primary">
-                <a href="#home" class="navbar__link is-active">Home</a>
-                <a href="#explore" class="navbar__link">Explore</a>
-                <a href="#compare" class="navbar__link">Compare</a>
-                <a href="#visualize" class="navbar__link">Visualize</a>
-                <a href="#quiz" class="navbar__link">Quiz</a>
-                <a href="#learn" class="navbar__link">Learn</a>
+                <a href="#" class="navbar__link is-active" data-view="home">Home</a>
+                <a href="#" class="navbar__link" data-view="explore">Explore</a>
+                <a href="#" class="navbar__link" data-view="compare">Compare</a>
+                <a href="#" class="navbar__link" data-view="visualize">Visualize</a>
+                <a href="#" class="navbar__link" data-view="quiz">Quiz</a>
+                <a href="#" class="navbar__link" data-view="learn">Learn</a>
                 <span class="navbar__indicator" id="navIndicator" aria-hidden="true"></span>
             </nav>
 
             <div class="navbar__actions">
-                <button class="navbar__icon-btn" id="searchToggle" aria-label="Search elements" aria-expanded="false">🔍
-                </button>
-                <button class="navbar__icon-btn" id="collectionToggle" aria-label="My collection"
-                    data-view="collection">
-                    💕
-                </button>
+                <button class="navbar__icon-btn" id="searchToggle" aria-label="Search elements"
+                    aria-expanded="false">🔍</button>
                 <button class="btn btn--primary btn--small navbar__cta" data-view="explore">Open Table</button>
-                <button class="navbar__menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">
-                    <span></span><span></span><span></span>
-                </button>
+                <span></span><span></span><span></span>
             </div>
         </div>
 
-        <!-- Search panel -->
+        <!-- search panel -->
         <div class="search-panel" id="searchPanel" aria-hidden="true">
             <div class="search-panel__inner">
-                🔍
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
                 <input type="text" id="globalSearchInput" placeholder="Search by name, symbol or atomic number…"
                     autocomplete="off">
                 <button class="search-panel__close" id="searchClose" aria-label="Close search">&times;</button>
@@ -60,9 +60,10 @@
         </div>
     </header>
 
-    <!-- MAIN -->
     <main id="mainContent">
         <section class="view view--home is-active" id="view-home" data-view-panel="home">
+
+            <!-- hero -->
             <section class="hero" id="heroSection">
                 <div class="hero__visual" aria-hidden="true">
                     <div class="hero__visual-atmosphere"></div>
@@ -102,8 +103,269 @@
                     <p>Scroll to discover</p>
                 </div>
             </section>
+
+            <!-- feature cards -->
+            <section class="section" data-reveal>
+                <div class="section__header">
+                    <p class="eyebrow">What's inside</p>
+                    <h2>Chemistry, made interactive.</h2>
+                    <p class="section__lede">Periodix brings exploration, comparison, visualization and learning
+                        together in one focused workspace — built for curiosity, not memorization.</p>
+                </div>
+
+                <div class="feature-grid">
+                    <button class="feature-card" data-view="explore" data-reveal-child>
+                        <div class="feature-card__preview feature-card__preview--explore">
+                            <div class="mini-tile">
+                                <span class="mini-tile__num">26</span>
+                                <span class="mini-tile__sym">Fe</span>
+                                <span class="mini-tile__name">Iron</span>
+                            </div>
+                        </div>
+                        <h3>Explore Elements</h3>
+                        <p>Browse all 118 elements with rich, searchable profiles.</p>
+                    </button>
+
+                    <button class="feature-card" data-view="compare" data-reveal-child>
+                        <div class="feature-card__preview feature-card__preview--compare">
+                            <div class="mini-compare">
+                                <span class="mini-compare__sym">O</span>
+                                <span class="mini-compare__vs">vs</span>
+                                <span class="mini-compare__sym mini-compare__sym--alt">Fe</span>
+                            </div>
+                        </div>
+                        <h3>Compare</h3>
+                        <p>Set two elements side-by-side and see the differences.</p>
+                    </button>
+
+                    <button class="feature-card" data-view="visualize" data-reveal-child>
+                        <div class="feature-card__preview feature-card__preview--visualize">
+                            <svg class="mini-chart" viewBox="0 0 100 50" preserveAspectRatio="none">
+                                <polyline points="0,40 15,30 30,34 45,18 60,22 75,8 100,14" />
+                            </svg>
+                        </div>
+                        <h3>Visualize</h3>
+                        <p>See periodic trends unfold across the whole table.</p>
+                    </button>
+
+                    <button class="feature-card" data-view="quiz" data-reveal-child>
+                        <div class="feature-card__preview feature-card__preview--quiz">
+                            <div class="mini-quiz">
+                                <span class="mini-quiz__bar"></span>
+                                <span class="mini-quiz__opt mini-quiz__opt--correct"></span>
+                                <span class="mini-quiz__opt"></span>
+                            </div>
+                        </div>
+                        <h3>Challenge Yourself</h3>
+                        <p>Test what you know with quick chemistry quizzes.</p>
+                    </button>
+                </div>
+            </section>
+
+            <!-- periodic table start -->
+            <section class="section section--table" data-reveal>
+                <div class="section__header">
+                    <p class="eyebrow">The full map</p>
+                    <h2>118 elements. One interactive map.</h2>
+                    <p class="section__lede">Explore the elements that make up our world.</p>
+                </div>
+                <div class="showcase-table" id="showcaseTable" role="img" aria-label="Preview of the periodic table">
+                </div>
+                <div class="legend">
+                    <div class="legend__item">
+                        <span class="legend__swatch cat-alkali-metal"></span>
+                        Alkali Metal
+                    </div>
+
+                    <div class="legend__item">
+                        <span class="legend__swatch cat-alkaline-earth-metal"></span>
+                        Alkaline Earth Metal
+                    </div>
+
+                    <div class="legend__item">
+                        <span class="legend__swatch cat-transition-metal"></span>
+                        Transition Metal
+                    </div>
+
+                    <div class="legend__item">
+                        <span class="legend__swatch cat-post-transition-metal"></span>
+                        Post-Transition Metal
+                    </div>
+
+                    <div class="legend__item">
+                        <span class="legend__swatch cat-metalloid"></span>
+                        Metalloid
+                    </div>
+
+                    <div class="legend__item">
+                        <span class="legend__swatch cat-nonmetal"></span>
+                        Nonmetal
+                    </div>
+
+                    <div class="legend__item">
+                        <span class="legend__swatch cat-halogen"></span>
+                        Halogen
+                    </div>
+
+                    <div class="legend__item">
+                        <span class="legend__swatch cat-noble-gas"></span>
+                        Noble Gas
+                    </div>
+
+                    <div class="legend__item">
+                        <span class="legend__swatch cat-lanthanide"></span>
+                        Lanthanide
+                    </div>
+
+                    <div class="legend__item">
+                        <span class="legend__swatch cat-actinide"></span>
+                        Actinide
+                    </div>
+                </div>
+                <div class="section__cta">
+                    <button class="btn btn--primary" data-view="explore">Open the Full Table</button>
+                </div>
+            </section>
+
+            <!-- featured element -->
+            <section class="section section--featured" data-reveal>
+                <div class="featured-element">
+                    <div class="featured-element__visual" aria-hidden="true">
+                        <div class="featured-orbit featured-orbit--1"></div>
+                        <div class="featured-orbit featured-orbit--2"></div>
+                        <div class="featured-symbol">
+                            <span class="featured-symbol__num">8</span>
+                            <span class="featured-symbol__sym">O</span>
+                            <span class="featured-symbol__name">Oxygen</span>
+                        </div>
+                    </div>
+                    <div class="featured-element__data">
+                        <p class="eyebrow">Featured element</p>
+                        <h2>Oxygen</h2>
+                        <p class="featured-element__desc">Oxygen is a highly reactive nonmetal essential for cellular
+                            respiration in most living organisms and for combustion reactions on Earth. It makes up
+                            roughly 21% of the atmosphere and is the most abundant element in the Earth's crust by mass.
+                        </p>
+                        <div class="data-grid">
+                            <div class="data-cell"><span class="data-cell__label">Atomic Number</span><span
+                                    class="data-cell__value">8</span></div>
+                            <div class="data-cell"><span class="data-cell__label">Atomic Mass</span><span
+                                    class="data-cell__value">15.999</span></div>
+                            <div class="data-cell"><span class="data-cell__label">Category</span><span
+                                    class="data-cell__value">Nonmetal</span></div>
+                            <div class="data-cell"><span class="data-cell__label">Period</span><span
+                                    class="data-cell__value">2</span></div>
+                            <div class="data-cell"><span class="data-cell__label">Group</span><span
+                                    class="data-cell__value">16</span></div>
+                            <div class="data-cell"><span class="data-cell__label">State</span><span
+                                    class="data-cell__value">Gas</span></div>
+                            <div class="data-cell"><span class="data-cell__label">Electron Config.</span><span
+                                    class="data-cell__value">1s² 2s² 2p⁴</span></div>
+                            <div class="data-cell"><span class="data-cell__label">Electronegativity</span><span
+                                    class="data-cell__value">3.44</span></div>
+                            <div class="data-cell"><span class="data-cell__label">Melting Point</span><span
+                                    class="data-cell__value">-218.79 °C</span></div>
+                            <div class="data-cell"><span class="data-cell__label">Boiling Point</span><span
+                                    class="data-cell__value">-182.95 °C</span></div>
+                        </div>
+                        <button class="btn btn--ghost" data-view="element" data-element="8">View Full Profile</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- compare -->
+            <section class="section" data-reveal>
+                <div class="section__header">
+                    <p class="eyebrow">Side by side</p>
+                    <h2>See the difference.</h2>
+                </div>
+                <div class="compare-preview" id="homeComparePreview"></div>
+                <div class="section__cta">
+                    <button class="btn btn--ghost" data-view="compare">Open Compare</button>
+                </div>
+            </section>
+
+            <!-- graphs (visualization) -->
+            <section class="section" data-reveal>
+                <div class="section__header">
+                    <p class="eyebrow">Trends across the table</p>
+                    <h2>See the patterns.</h2>
+                    <p class="section__lede">Periodic trends become easier to understand when you can see them.</p>
+                </div>
+                <div class="visualize-preview" id="homeVisualizePreview"></div>
+                <div class="section__cta">
+                    <button class="btn btn--ghost" data-view="visualize">Open Visualize</button>
+                </div>
+            </section>
+
+            <!-- quiz -->
+            <section class="section" data-reveal>
+                <div class="section__header">
+                    <p class="eyebrow">Test yourself</p>
+                    <h2>Challenge your chemistry.</h2>
+                </div>
+                <div class="quiz-preview-card">
+                    <div class="quiz-preview-card__head">
+                        <span class="quiz-preview-card__title">Chemistry Challenge</span>
+                        <span class="quiz-preview-card__progress">Question 01 / 10</span>
+                    </div>
+                    <div class="quiz-progress-bar"><span style="width:0%"></span></div>
+                    <p class="quiz-preview-card__question">Which element has the atomic number 8?</p>
+                    <div class="quiz-preview-card__options">
+                        <button class="quiz-opt">Nitrogen</button>
+                        <button class="quiz-opt">Oxygen</button>
+                        <button class="quiz-opt">Carbon</button>
+                        <button class="quiz-opt">Fluorine</button>
+                    </div>
+                </div>
+                <div class="section__cta">
+                    <button class="btn btn--primary" data-view="quiz">Take the Full Quiz</button>
+                </div>
+            </section>
+
+            <!-- learn (not functional yet) -->
+            <section class="section" data-reveal>
+                <div class="section__header">
+                    <p class="eyebrow">Go deeper</p>
+                    <h2>Build your chemistry knowledge.</h2>
+                </div>
+                <div class="learn-list" id="homeLearnList"></div>
+            </section>
+
+            <!-- final -->
+            <section class="final-cta" data-reveal>
+                <div class="final-cta__visual" aria-hidden="true">
+                    <div class="final-orbit"></div>
+                </div>
+                <h2>Chemistry is everywhere.<br>Start exploring.</h2>
+                <button class="btn btn--primary" data-view="explore">Explore the Periodic Table</button>
+            </section>
         </section>
     </main>
+
+    <!-- footer -->
+    <footer class="footer">
+        <div class="footer__inner">
+            <div class="footer__brand">
+                <span class="navbar__brand-mark" aria-hidden="true">
+                    <span class="brand-orbit"></span>
+                    <span class="brand-core"></span>
+                </span>
+                <span>Periodix</span>
+            </div>
+            <p class="footer__desc">An interactive periodic table for exploring, comparing, visualizing and learning
+                chemistry — built as a Front End Engineering project.</p>
+            <nav class="footer__links" aria-label="Footer">
+                <a href="#" data-view="explore">Explore</a>
+                <a href="#" data-view="compare">Compare</a>
+                <a href="#" data-view="visualize">Visualize</a>
+                <a href="#" data-view="quiz">Quiz</a>
+                <a href="#" data-view="learn">Learn</a>
+            </nav>
+            <p class="footer__copy">Periodix — built with HTML, CSS &amp; JavaScript.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
 </body>
 
 </html>
