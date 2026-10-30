@@ -1,0 +1,110 @@
+[
+  {
+    "id": "water",
+    "name": "Water",
+    "formula": "H2O",
+    "category": "Oxide",
+    "molarMass": 18.02,
+    "price": 20,
+    "uses": "Universal solvent, essential for all known life."
+  },
+  {
+    "id": "carbon-dioxide",
+    "name": "Carbon Dioxide",
+    "formula": "CO2",
+    "category": "Oxide",
+    "molarMass": 44.01,
+    "price": 45,
+    "uses": "Photosynthesis, carbonation, a greenhouse gas."
+  },
+  {
+    "id": "sodium-chloride",
+    "name": "Sodium Chloride",
+    "formula": "NaCl",
+    "category": "Salt",
+    "molarMass": 58.44,
+    "price": 15,
+    "uses": "Table salt — food preservation and seasoning."
+  },
+  {
+    "id": "sulfuric-acid",
+    "name": "Sulfuric Acid",
+    "formula": "H2SO4",
+    "category": "Acid",
+    "molarMass": 98.08,
+    "price": 60,
+    "uses": "Car batteries, fertiliser production."
+  },
+  {
+    "id": "ammonia",
+    "name": "Ammonia",
+    "formula": "NH3",
+    "category": "Base",
+    "molarMass": 17.03,
+    "price": 55,
+    "uses": "Cleaning agents, fertiliser synthesis."
+  },
+  {
+    "id": "methane",
+    "name": "Methane",
+    "formula": "CH4",
+    "category": "Organic",
+    "molarMass": 16.04,
+    "price": 90,
+    "uses": "Primary component of natural gas fuel."
+  },
+  {
+    "id": "glucose",
+    "name": "Glucose",
+    "formula": "C6H12O6",
+    "category": "Organic",
+    "molarMass": 180.16,
+    "price": 35,
+    "uses": "Primary energy source for living cells."
+  },
+  {
+    "id": "calcium-carbonate",
+    "name": "Calcium Carbonate",
+    "formula": "CaCO3",
+    "category": "Salt",
+    "molarMass": 100.09,
+    "price": 25,
+    "uses": "Limestone, chalk, and antacid tablets."
+  },
+  {
+    "id": "sodium-hydroxide",
+    "name": "Sodium Hydroxide",
+    "formula": "NaOH",
+    "category": "Base",
+    "molarMass": 40,
+    "price": 40,
+    "uses": "Soap making, drain cleaner."
+  },
+  {
+    "id": "hydrochloric-acid",
+    "name": "Hydrochloric Acid",
+    "formula": "HCl",
+    "category": "Acid",
+    "molarMass": 36.46,
+    "price": 50,
+    "uses": "Stomach acid; industrial cleaning agent."
+  },
+  {
+    "id": "ethanol",
+    "name": "Ethanol",
+    "formula": "C2H5OH",
+    "category": "Organic",
+    "molarMass": 46.07,
+    "price": 70,
+    "uses": "Beverages, fuel additive, disinfectant."
+  },
+  {
+    "id": "ozone",
+    "name": "Ozone",
+    "formula": "O3",
+    "category": "Oxide",
+    "molarMass": 48,
+    "price": 120,
+    "uses": "Absorbs UV radiation in the upper atmosphere."
+  }
+]

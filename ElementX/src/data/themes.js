@@ -1,0 +1,36 @@
+
+
+export const THEMES = {
+  dark: {
+    bg: "#0A0A1A",
+    bg2: "#12102A",
+    panel: "rgba(30,28,58,0.55)",
+    panelSolid: "#171532",
+    panelAlt: "rgba(42,38,80,0.5)",
+    border: "rgba(255,255,255,0.10)",
+    borderSoft: "rgba(255,255,255,0.06)",
+    textHi: "#F5F3FF",
+    textMid: "#ABA6D6",
+    textLow: "#6E6896",
+    accent: "#BB86FC",
+    accent2: "#6C5CE7",
+    accent3: "#03DAC6",
+    starOpacity: 1,
+  },
+  light: {
+    bg: "#F3F1FB",
+    bg2: "#ECE8FA",
+    panel: "rgba(255,255,255,0.65)",
+    panelSolid: "#FFFFFF",
+    panelAlt: "rgba(233,229,250,0.7)",
+    border: "rgba(30,20,60,0.10)",
+    borderSoft: "rgba(30,20,60,0.06)",
+    textHi: "#181530",
+    textMid: "#544E7A",
+    textLow: "#8F89B3",
+    accent: "#7C4DFF",
+    accent2: "#6C5CE7",
+    accent3: "#00B8A9",
+    starOpacity: 0,
+  },
+};
