@@ -36,15 +36,6 @@ export function validateCategory(category) {
   return "";
 }
 
-export function validatePrice(price) {
-  if (String(price).trim() === "") return "Price is required.";
-  const n = Number(price);
-  if (Number.isNaN(n)) return "Price must be a number.";
-  if (n <= 0) return "Price must be greater than 0.";
-  if (n > 100000) return "Price must be 1,00,000 or less.";
-  return "";
-}
-
 export function validateUses(uses) {
   const v = uses.trim();
   if (!v) return "Please describe what it is used for.";
@@ -58,7 +49,6 @@ export function validateCompound(values, existing) {
     name: validateName(values.name, existing),
     formula: validateFormula(values.formula),
     category: validateCategory(values.category),
-    price: validatePrice(values.price),
     uses: validateUses(values.uses),
   };
   // keep only fields that actually have an error

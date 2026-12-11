@@ -1,4 +1,5 @@
 import { createSlice, createAsyncThunk, nanoid } from "@reduxjs/toolkit";
+import { ENV } from "../config/env.js";
 
 const CUSTOM_KEY = "elementx.customCompounds";
 
@@ -22,7 +23,7 @@ export const fetchCompounds = createAsyncThunk(
   "compounds/fetch",
   async ({ fail = false } = {}, { rejectWithValue }) => {
     try {
-      const url = `${import.meta.env.BASE_URL}${fail ? "missing-file.json" : "compounds.json"}`;
+      const url = `${ENV.BASE_URL}${fail ? "missing-file.json" : "compounds.json"}`;
       await new Promise((resolve) => setTimeout(resolve, 600)); // short pause so the loading spinner is visible in demos
       const response = await fetch(url);
       if (!response.ok) throw new Error(`Server responded with ${response.status}`);
@@ -51,6 +52,13 @@ const compoundsSlice = createSlice({
         return { payload: { ...data, id: nanoid(), custom: true } };
       },
     },
+    updateCompound(state, action) {
+      const { id, changes } = action.payload;
+      const idx = state.items.findIndex((c) => c.id === id);
+      if (idx !== -1) {
+        state.items[idx] = { ...state.items[idx], ...changes };
+      }
+    },
     removeCompound(state, action) {
       state.items = state.items.filter((c) => c.id !== action.payload);
     },
@@ -72,5 +80,5 @@ const compoundsSlice = createSlice({
   },
 });
 
-export const { addCompound, removeCompound } = compoundsSlice.actions;
+export const { addCompound, updateCompound, removeCompound } = compoundsSlice.actions;
 export default compoundsSlice.reducer;

@@ -4,6 +4,7 @@ import { useSelector } from "react-redux";
 import { selectUsers } from "../../store/usersSlice.js";
 import { useTheme } from "../../context/ThemeContext.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
+import { useToast } from "../../context/ToastContext.jsx";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle.js";
 import { validateSignup } from "../../utils/validators.js";
 import GlassCard from "../common/GlassCard.jsx";
@@ -13,6 +14,7 @@ const EMPTY = { name: "", email: "", password: "", confirm: "" };
 
 export default function SignupPage() {
   const { T } = useTheme();
+  const { showToast } = useToast();
   useDocumentTitle("Create account");
   const { user, register } = useAuth();
   const users = useSelector(selectUsers);
@@ -46,6 +48,7 @@ export default function SignupPage() {
     const result = await register(values);
     setBusy(false);
     if (!result.ok) return setFormError(result.error);
+    showToast("Account created — welcome to ElementX!", "success");
     navigate(from, { replace: true });
   };
 

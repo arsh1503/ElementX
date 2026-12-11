@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useTheme } from "../../context/ThemeContext.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
+import { useToast } from "../../context/ToastContext.jsx";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle.js";
 import { validateLogin } from "../../utils/validators.js";
 import GlassCard from "../common/GlassCard.jsx";
@@ -9,6 +10,7 @@ import TextInput from "../forms/TextInput.jsx";
 
 export default function LoginPage() {
   const { T } = useTheme();
+  const { showToast } = useToast();
   useDocumentTitle("Sign in");
   const { user, login } = useAuth();
   const navigate = useNavigate();
@@ -41,6 +43,7 @@ export default function LoginPage() {
     const result = await login(values.email, values.password);
     setBusy(false);
     if (!result.ok) return setFormError(result.error);
+    showToast("Signed in successfully", "success");
     navigate(from, { replace: true }); // go back to the page that asked for login
   };
 

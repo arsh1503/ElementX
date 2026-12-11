@@ -5,7 +5,6 @@
     "formula": "H2O",
     "category": "Oxide",
     "molarMass": 18.02,
-    "price": 20,
     "uses": "Universal solvent, essential for all known life."
   },
   {
@@ -14,7 +13,6 @@
     "formula": "CO2",
     "category": "Oxide",
     "molarMass": 44.01,
-    "price": 45,
     "uses": "Photosynthesis, carbonation, a greenhouse gas."
   },
   {
@@ -23,7 +21,6 @@
     "formula": "NaCl",
     "category": "Salt",
     "molarMass": 58.44,
-    "price": 15,
     "uses": "Table salt — food preservation and seasoning."
   },
   {
@@ -32,7 +29,6 @@
     "formula": "H2SO4",
     "category": "Acid",
     "molarMass": 98.08,
-    "price": 60,
     "uses": "Car batteries, fertiliser production."
   },
   {
@@ -41,7 +37,6 @@
     "formula": "NH3",
     "category": "Base",
     "molarMass": 17.03,
-    "price": 55,
     "uses": "Cleaning agents, fertiliser synthesis."
   },
   {
@@ -50,7 +45,6 @@
     "formula": "CH4",
     "category": "Organic",
     "molarMass": 16.04,
-    "price": 90,
     "uses": "Primary component of natural gas fuel."
   },
   {
@@ -59,7 +53,6 @@
     "formula": "C6H12O6",
     "category": "Organic",
     "molarMass": 180.16,
-    "price": 35,
     "uses": "Primary energy source for living cells."
   },
   {
@@ -68,7 +61,6 @@
     "formula": "CaCO3",
     "category": "Salt",
     "molarMass": 100.09,
-    "price": 25,
     "uses": "Limestone, chalk, and antacid tablets."
   },
   {
@@ -77,7 +69,6 @@
     "formula": "NaOH",
     "category": "Base",
     "molarMass": 40,
-    "price": 40,
     "uses": "Soap making, drain cleaner."
   },
   {
@@ -86,7 +77,6 @@
     "formula": "HCl",
     "category": "Acid",
     "molarMass": 36.46,
-    "price": 50,
     "uses": "Stomach acid; industrial cleaning agent."
   },
   {
@@ -95,7 +85,6 @@
     "formula": "C2H5OH",
     "category": "Organic",
     "molarMass": 46.07,
-    "price": 70,
     "uses": "Beverages, fuel additive, disinfectant."
   },
   {
@@ -104,7 +93,6 @@
     "formula": "O3",
     "category": "Oxide",
     "molarMass": 48,
-    "price": 120,
     "uses": "Absorbs UV radiation in the upper atmosphere."
   }
 ]

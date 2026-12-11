@@ -5,6 +5,17 @@ import { ChevronRight, Clock, Check, Trophy, RotateCcw } from "../../icons/index
 import { QUIZ_BANK } from "../../data/quizBank.js";
 import GlassCard from "../common/GlassCard.jsx";
 
+const HISTORY_KEY = "elementx.quizHistory";
+
+function loadHistory() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(HISTORY_KEY));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 export default function QuizPage() {
   const { T } = useTheme();
   useDocumentTitle("Quiz");
@@ -15,6 +26,7 @@ export default function QuizPage() {
   const [score, setScore] = useState(0);
   const [startTime, setStartTime] = useState(null);
   const [elapsed, setElapsed] = useState(0);
+  const [history, setHistory] = useState(loadHistory);
   const timerRef = useRef(null);
 
   const questions = category ? QUIZ_BANK[category] : [];
@@ -27,36 +39,138 @@ export default function QuizPage() {
     }
   }, [stage, startTime]);
 
-  const startQuiz = (cat) => { setCategory(cat); setQIndex(0); setScore(0); setPicked(null); setStartTime(Date.now()); setStage("active"); };
-  const selectOption = (i) => { if (picked !== null) return; setPicked(i); if (i === q.a) setScore((s) => s + 1); };
-  const next = () => {
-    if (qIndex + 1 < questions.length) { setQIndex((i) => i + 1); setPicked(null); }
-    else { clearInterval(timerRef.current); setElapsed(Date.now() - startTime); setStage("result"); }
+  const startQuiz = (cat) => {
+    setCategory(cat);
+    setQIndex(0);
+    setScore(0);
+    setPicked(null);
+    setStartTime(Date.now());
+    setElapsed(0);
+    setStage("active");
   };
-  const restart = () => { setStage("select"); setCategory(null); };
 
-  const fmt = (ms) => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+  const selectOption = (i) => {
+    if (picked !== null) return;
+    setPicked(i);
+    if (i === q.a) setScore((s) => s + 1);
+  };
+
+  const next = () => {
+    if (qIndex + 1 < questions.length) {
+      setQIndex((i) => i + 1);
+      setPicked(null);
+    } else {
+      clearInterval(timerRef.current);
+      const durationMs = Date.now() - startTime;
+      setElapsed(durationMs);
+      setStage("result");
+      const entry = {
+        id: Date.now(),
+        category,
+        score,
+        total: questions.length,
+        durationMs,
+        completedAt: new Date().toISOString(),
+      };
+      const updated = [entry, ...history].slice(0, 10);
+      setHistory(updated);
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(updated));
+      } catch { /* ignore storage errors */ }
+    }
+  };
+
+  const clearHistory = () => {
+    setHistory([]);
+    try {
+      localStorage.removeItem(HISTORY_KEY);
+    } catch { /* ignore */ }
+  };
+
+  const restart = () => {
+    setStage("select");
+    setCategory(null);
+  };
+
+  const fmt = (ms) => {
+    const s = Math.floor(ms / 1000);
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  };
+
+  const showSplit = stage === "select" && history.length > 0;
 
   return (
-    <section className="max-w-xl mx-auto px-5 sm:px-8 py-14">
+    <section className={`${showSplit ? "max-w-5xl" : "max-w-xl"} mx-auto px-5 sm:px-8 py-14`}>
       <div className="text-center mb-8">
         <p style={{ color: T.accent, fontFamily: "'JetBrains Mono',monospace" }} className="text-xs tracking-widest uppercase mb-2">Sharpen your recall</p>
         <h1 style={{ color: T.textHi, fontFamily: "'Space Grotesk',sans-serif" }} className="text-3xl font-semibold">Quiz</h1>
       </div>
 
       {stage === "select" && (
-        <div className="grid gap-3">
-          {Object.keys(QUIZ_BANK).map((cat) => (
-            <button key={cat} onClick={() => startQuiz(cat)} className="text-left">
-              <GlassCard T={T} className="rounded-xl px-5 py-4 flex items-center justify-between hover:-translate-y-0.5 transition-transform w-full">
-                <div>
-                  <p style={{ color: T.textHi, fontFamily: "'Space Grotesk',sans-serif" }} className="font-semibold">{cat}</p>
-                  <p style={{ color: T.textLow }} className="text-xs mt-0.5">{QUIZ_BANK[cat].length} questions</p>
-                </div>
-                <ChevronRight size={18} style={{ color: T.accent }} />
-              </GlassCard>
-            </button>
-          ))}
+        <div className={showSplit ? "grid sm:grid-cols-2 gap-6 items-start" : ""}>
+          <div className="grid gap-3">
+            {Object.keys(QUIZ_BANK).map((cat) => (
+              <button key={cat} onClick={() => startQuiz(cat)} className="text-left" style={{ cursor: "pointer" }}>
+                <GlassCard T={T} className="rounded-xl px-5 py-4 flex items-center justify-between hover:-translate-y-0.5 transition-transform w-full">
+                  <div>
+                    <p style={{ color: T.textHi, fontFamily: "'Space Grotesk',sans-serif", margin: 0 }} className="font-semibold">{cat}</p>
+                    <p style={{ color: T.textLow, margin: "4px 0 0" }} className="text-xs">{QUIZ_BANK[cat].length} questions</p>
+                  </div>
+                  <ChevronRight size={18} style={{ color: T.accent }} />
+                </GlassCard>
+              </button>
+            ))}
+          </div>
+
+          {history.length > 0 && (
+            <GlassCard T={T} className="rounded-2xl p-5">
+              <div className="flex items-center justify-between mb-4">
+                <p style={{ color: T.textHi, fontFamily: "'Space Grotesk',sans-serif", margin: 0 }} className="text-sm font-semibold">
+                  Recent Attempts
+                </p>
+                <button
+                  type="button"
+                  onClick={clearHistory}
+                  style={{ color: T.textLow, cursor: "pointer" }}
+                  className="text-xs hover:opacity-80"
+                >
+                  Clear history
+                </button>
+              </div>
+              <div className="flex flex-col gap-2.5">
+                {history.slice(0, 5).map((item) => {
+                  const pct = item.total ? Math.round((item.score / item.total) * 100) : 0;
+                  return (
+                    <div
+                      key={item.id}
+                      className="flex items-center justify-between gap-3 rounded-xl px-4 py-3"
+                      style={{ background: T.panelAlt, border: `1px solid ${T.borderSoft}` }}
+                    >
+                      <div className="min-w-0">
+                        <p style={{ color: T.textHi, margin: 0 }} className="text-sm font-medium truncate">
+                          {item.category}
+                        </p>
+                        <p style={{ color: T.textLow, fontFamily: "'JetBrains Mono',monospace", fontSize: 11, margin: "3px 0 0" }}>
+                          Time: {fmt(item.durationMs || 0)}
+                        </p>
+                      </div>
+                      <span
+                        style={{
+                          color: "#4FD8A0",
+                          background: "#4FD8A018",
+                          border: "1px solid #4FD8A044",
+                          fontFamily: "'JetBrains Mono',monospace",
+                        }}
+                        className="text-xs font-semibold px-2.5 py-1 rounded-full shrink-0"
+                      >
+                        {item.score}/{item.total} ({pct}%)
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </GlassCard>
+          )}
         </div>
       )}
 

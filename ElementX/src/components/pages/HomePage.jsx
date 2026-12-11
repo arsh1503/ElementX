@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback, useRef } from "react";
+import { useState, useMemo, useCallback, useRef, useEffect } from "react";
 import { Outlet, useNavigate, useMatch } from "react-router-dom";
 import { useTheme } from "../../context/ThemeContext.jsx";
 import { useElements } from "../../context/ElementContext.jsx";
@@ -11,6 +11,15 @@ import { CATS } from "../../data/categories.js";
 import GlassCard from "../common/GlassCard.jsx";
 import CategoryLegend from "../common/CategoryLegend.jsx";
 import ElementTile from "../common/ElementTile.jsx";
+import Dropdown from "../common/Dropdown.jsx";
+import Pagination from "../common/Pagination.jsx";
+
+const LIST_PAGE_SIZE = 18;
+const ELEMENT_SORT_OPTIONS = [
+  { value: "number-asc", label: "Atomic Number" },
+  { value: "name-asc", label: "Name (A–Z)" },
+  { value: "mass-desc", label: "Atomic Mass" },
+];
 
 export default function HomePage() {
   const { T } = useTheme();
@@ -22,6 +31,8 @@ export default function HomePage() {
   const [view, setView] = useState("table");
   const [query, setQuery] = useState("");
   const [activeCat, setActiveCat] = useState(null);
+  const [sortBy, setSortBy] = useState("number-asc");
+  const [listPage, setListPage] = useState(1);
   const searchRef = useRef(null);
   useFocusShortcut(searchRef, "/"); // press "/" to jump to the search box
 
@@ -41,9 +52,22 @@ export default function HomePage() {
   }, [q]);
 
   const compareNumbers = useMemo(() => new Set(compare.map((c) => c.number)), [compare]);
-  const visible = useMemo(
-    () => ELEMENTS.filter((e) => (!matchSet || matchSet.has(e.number)) && (!activeCat || e.category === activeCat)),
-    [matchSet, activeCat]
+  const visible = useMemo(() => {
+    const filtered = ELEMENTS.filter((e) => (!matchSet || matchSet.has(e.number)) && (!activeCat || e.category === activeCat));
+    if (sortBy === "name-asc") return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+    if (sortBy === "mass-desc") return [...filtered].sort((a, b) => b.mass - a.mass);
+    return filtered;
+  }, [matchSet, activeCat, sortBy]);
+
+  useEffect(() => {
+    setListPage(1);
+  }, [q, activeCat, sortBy]);
+
+  const listTotalPages = Math.max(1, Math.ceil(visible.length / LIST_PAGE_SIZE));
+  const safeListPage = Math.min(listPage, listTotalPages);
+  const pagedVisible = useMemo(
+    () => visible.slice((safeListPage - 1) * LIST_PAGE_SIZE, safeListPage * LIST_PAGE_SIZE),
+    [visible, safeListPage]
   );
 
   // Stable function reference so memoised <ElementTile>s don't all re-render.
@@ -111,9 +135,14 @@ export default function HomePage() {
               />
             </GlassCard>
 
-            <div className="flex rounded-xl overflow-hidden" style={{ border: `1px solid ${T.border}` }}>
-              <button onClick={() => setView("table")} aria-pressed={view === "table"} style={{ background: view === "table" ? T.panelAlt : "transparent", color: view === "table" ? T.textHi : T.textLow }} className="px-4 py-3 flex items-center gap-1.5 text-xs"><Grid3x3 size={14}/> Table</button>
-              <button onClick={() => setView("list")} aria-pressed={view === "list"} style={{ background: view === "list" ? T.panelAlt : "transparent", color: view === "list" ? T.textHi : T.textLow }} className="px-4 py-3 flex items-center gap-1.5 text-xs"><List size={14}/> List</button>
+            <div className="flex items-center gap-2">
+              {view === "list" && (
+                <Dropdown T={T} label="Sort" value={sortBy} options={ELEMENT_SORT_OPTIONS} onChange={setSortBy} align="right" />
+              )}
+              <div className="flex rounded-xl overflow-hidden" style={{ border: `1px solid ${T.border}` }}>
+                <button onClick={() => setView("table")} aria-pressed={view === "table"} style={{ background: view === "table" ? T.panelAlt : "transparent", color: view === "table" ? T.textHi : T.textLow }} className="px-4 py-3 flex items-center gap-1.5 text-xs"><Grid3x3 size={14}/> Table</button>
+                <button onClick={() => setView("list")} aria-pressed={view === "list"} style={{ background: view === "list" ? T.panelAlt : "transparent", color: view === "list" ? T.textHi : T.textLow }} className="px-4 py-3 flex items-center gap-1.5 text-xs"><List size={14}/> List</button>
+              </div>
             </div>
           </div>
 
@@ -170,24 +199,34 @@ export default function HomePage() {
             </div>
           </div>
         ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {visible.map((el) => {
-              const c = CATS[el.category]?.c;
-              return (
-                <button key={el.number} onClick={() => openElement(el)} className="text-left">
-                  <GlassCard T={T} className="flex items-center gap-3 rounded-xl px-4 py-3 hover:-translate-y-0.5 transition-transform w-full">
-                    <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ background: `${c}22`, border: `1px solid ${c}55` }}>
-                      <span style={{ color: c, fontFamily: "'Space Grotesk',sans-serif" }} className="text-sm font-bold">{el.symbol}</span>
-                    </div>
-                    <div className="min-w-0">
-                      <p style={{ color: T.textHi }} className="text-sm truncate">{el.name}</p>
-                      <p style={{ color: T.textLow, fontFamily: "'JetBrains Mono',monospace", fontSize: 11 }}>#{el.number} · {el.mass}u</p>
-                    </div>
-                  </GlassCard>
-                </button>
-              );
-            })}
-          </div>
+          <>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {pagedVisible.map((el) => {
+                const c = CATS[el.category]?.c;
+                return (
+                  <button key={el.number} onClick={() => openElement(el)} className="text-left">
+                    <GlassCard T={T} className="flex items-center gap-3 rounded-xl px-4 py-3 hover:-translate-y-0.5 transition-transform w-full">
+                      <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ background: `${c}22`, border: `1px solid ${c}55` }}>
+                        <span style={{ color: c, fontFamily: "'Space Grotesk',sans-serif" }} className="text-sm font-bold">{el.symbol}</span>
+                      </div>
+                      <div className="min-w-0">
+                        <p style={{ color: T.textHi }} className="text-sm truncate">{el.name}</p>
+                        <p style={{ color: T.textLow, fontFamily: "'JetBrains Mono',monospace", fontSize: 11 }}>#{el.number} · {el.mass}u</p>
+                      </div>
+                    </GlassCard>
+                  </button>
+                );
+              })}
+            </div>
+            <Pagination
+              T={T}
+              page={safeListPage}
+              totalPages={listTotalPages}
+              totalItems={visible.length}
+              pageSize={LIST_PAGE_SIZE}
+              onPageChange={setListPage}
+            />
+          </>
         )}
       </section>
       <Outlet />

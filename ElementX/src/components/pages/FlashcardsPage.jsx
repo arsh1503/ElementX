@@ -10,17 +10,39 @@ import Swatch from "../common/Swatch.jsx";
 export default function FlashcardsPage() {
   const { T } = useTheme();
   useDocumentTitle("Flashcards");
+  const [activeCat, setActiveCat] = useState(null);
   const [order, setOrder] = useState(() => ELEMENTS.map((e) => e.number));
   const [idx, setIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
 
-  const deck = useMemo(() => order, [order]);
+  const deck = useMemo(() => {
+    if (!activeCat) return order;
+    const allowed = new Set(ELEMENTS.filter((e) => e.category === activeCat).map((e) => e.number));
+    return order.filter((num) => allowed.has(num));
+  }, [order, activeCat]);
 
   const el = byNumber(deck[idx] ?? deck[0]);
   const color = el ? CATS[el.category]?.c || T.textMid : T.textMid;
 
-  const goTo = (delta) => { setFlipped(false); setIdx((i) => { const n = deck.length; return ((i + delta) % n + n) % n; }); };
-  const shuffle = () => { setOrder(shuffleArr(ELEMENTS.map((e) => e.number))); setIdx(0); setFlipped(false); };
+  const selectCat = (cat) => {
+    setActiveCat(cat);
+    setIdx(0);
+    setFlipped(false);
+  };
+
+  const goTo = (delta) => {
+    setFlipped(false);
+    setIdx((i) => {
+      const n = deck.length;
+      return ((i + delta) % n + n) % n;
+    });
+  };
+
+  const shuffle = () => {
+    setOrder(shuffleArr(ELEMENTS.map((e) => e.number)));
+    setIdx(0);
+    setFlipped(false);
+  };
 
   if (!el) return null;
 
@@ -33,17 +55,43 @@ export default function FlashcardsPage() {
       </div>
 
       <div className="flex gap-2 overflow-x-auto pb-1 mb-6">
-        <button style={{ border: `1px solid ${T.accent}`, background: `${T.accent}22`, color: T.accent }} className="shrink-0 px-3 py-1.5 rounded-full text-xs whitespace-nowrap">All ({ELEMENTS.length})</button>
-        {Object.entries(CATS).map(([key, { c, label }]) => (
-          <button key={key} style={{ border: `1px solid ${T.border}`, background: "transparent", color: T.textMid }} className="shrink-0 px-3 py-1.5 rounded-full text-xs whitespace-nowrap flex items-center gap-1.5">
-            <Swatch color={c} size={7} /> {label}
-          </button>
-        ))}
+        <button
+          type="button"
+          onClick={() => selectCat(null)}
+          aria-pressed={!activeCat}
+          style={{
+            border: `1px solid ${!activeCat ? T.accent : T.border}`,
+            background: !activeCat ? `${T.accent}22` : "transparent",
+            color: !activeCat ? T.accent : T.textMid,
+          }}
+          className="shrink-0 px-3 py-1.5 rounded-full text-xs whitespace-nowrap"
+        >
+          All ({ELEMENTS.length})
+        </button>
+        {Object.entries(CATS).map(([key, { c, label }]) => {
+          const active = activeCat === key;
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => selectCat(active ? null : key)}
+              aria-pressed={active}
+              style={{
+                border: `1px solid ${active ? c : T.border}`,
+                background: active ? `${c}22` : "transparent",
+                color: active ? c : T.textMid,
+              }}
+              className="shrink-0 px-3 py-1.5 rounded-full text-xs whitespace-nowrap flex items-center gap-1.5"
+            >
+              <Swatch color={c} size={7} /> {label}
+            </button>
+          );
+        })}
       </div>
 
       <div className="flex items-center justify-between mb-3">
         <span style={{ color: T.textLow, fontFamily: "'JetBrains Mono',monospace" }} className="text-xs">Card {idx + 1} / {deck.length}</span>
-        <button onClick={shuffle} style={{ color: T.textMid }} className="text-xs flex items-center gap-1.5 hover:opacity-80"><Shuffle size={13} /> Shuffle</button>
+        <button type="button" onClick={shuffle} style={{ color: T.textMid }} className="text-xs flex items-center gap-1.5 hover:opacity-80"><Shuffle size={13} /> Shuffle</button>
       </div>
 
       <div onClick={() => setFlipped((f) => !f)} style={{ width: "100%", minHeight: 320 }} className="cursor-pointer select-none rounded-2xl flex flex-col items-center justify-center gap-2 px-6 py-8 text-center" >
@@ -66,9 +114,9 @@ export default function FlashcardsPage() {
       </div>
 
       <div className="flex items-center justify-between mt-5">
-        <button onClick={() => goTo(-1)} style={{ color: T.textMid }} className="text-xs flex items-center gap-1 hover:opacity-80"><ChevronLeft size={14} /> Previous</button>
-        <button onClick={() => setFlipped((f) => !f)} style={{ background: "transparent", color, border: `1px solid ${color}` }} className="text-xs font-medium px-4 py-2 rounded-lg">Flip card</button>
-        <button onClick={() => goTo(1)} style={{ color: T.textMid }} className="text-xs flex items-center gap-1 hover:opacity-80">Next <ChevronRight size={14} /></button>
+        <button type="button" onClick={() => goTo(-1)} style={{ color: T.textMid }} className="text-xs flex items-center gap-1 hover:opacity-80"><ChevronLeft size={14} /> Previous</button>
+        <button type="button" onClick={() => setFlipped((f) => !f)} style={{ background: "transparent", color, border: `1px solid ${color}` }} className="text-xs font-medium px-4 py-2 rounded-lg">Flip card</button>
+        <button type="button" onClick={() => goTo(1)} style={{ color: T.textMid }} className="text-xs flex items-center gap-1 hover:opacity-80">Next <ChevronRight size={14} /></button>
       </div>
     </section>
   );
